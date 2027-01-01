@@ -1,0 +1,45 @@
+/* Квиз «Какая группа вам подойдёт» (polnyy.py, KATE 26.12). Цвета — из расцветки сайта; цветок с пятью лепестками раскрашивается с каждым ответом */
+.kvs{background:var(--alt);scroll-margin-top:74px}
+.kvw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.kvt .lead{margin-bottom:22px}
+.kvf{display:block;width:210px;height:210px}
+.kvf .p{fill:#fff;stroke:var(--soft);stroke-width:3;transform-box:view-box;transform-origin:50% 50%;transition:fill .5s ease,scale .5s var(--spring,ease)}
+.kvf .p.on{fill:var(--c);stroke:#fff;scale:1.06}
+.kvf .c{fill:#ffd34d;stroke:#fff;stroke-width:3}
+.kv .kvf{display:none;width:52px;height:52px;flex:none}
+#kviz .kv{--hov:1;--tap:1;padding:30px;scroll-margin-top:92px}
+.kv-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}.kv-top>div{flex:1;min-width:0}
+.kv-num{display:block;font-weight:700;font-size:.92rem;color:var(--muted);margin-bottom:8px}
+.kv-bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.kv-bar i{display:block;height:100%;width:20%;border-radius:99px;background:#ffb520;transition:width .35s ease}
+.kv-s[hidden],.kv-top[hidden],.kv-back[hidden]{display:none!important}
+.kv-s{animation:kvIn .35s ease both}@keyframes kvIn{from{opacity:0;translate:0 10px}}
+.kv-s h3{font-size:clamp(1.3rem,2.4vw,1.6rem);line-height:1.25;margin:0 0 16px}.kv-s h3:focus{outline:0}
+.kv-q{min-height:238px}
+.kv-o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kv-o button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px;padding:12px 18px;border-radius:20px;border:2px solid var(--kvb,#ffd66e);background:#fff;color:var(--fg);font:inherit;font-weight:700;font-size:1.05rem;line-height:1.25;text-align:left;cursor:pointer;transition:transform .2s var(--spring,ease),background .2s ease}
+.kv-o button::after{content:'✓';flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;color:transparent;border:2px solid var(--kvb,#ffd66e)}
+.kv-o button[aria-pressed="true"]{background:var(--soft);border-color:#ffb520}.kv-o button[aria-pressed="true"]::after{background:#ffb520;border-color:#ffb520;color:#3d2600}
+@media (hover:hover){.kv-o button:hover{transform:translateY(-2px);background:var(--bg)}}
+.kv button:focus-visible,.kv input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.kv-back{margin-top:16px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.kv-end{display:grid;gap:14px}.kv-end h3,.kv-end p{margin:0}
+.kv-end label{display:grid;gap:6px;font-weight:700}
+.kv-end input{width:100%;min-height:54px;padding:0 16px;border-radius:16px;border:2px solid var(--kvb,#ffd66e);background:#fff;color:var(--fg);font:inherit;font-size:1.05rem}
+.kv-e{display:none;color:#b3261e;font-weight:600;font-size:.92rem}.err .kv-e{display:block}.err input{border-color:#b3261e}
+.kv-end .btn{width:100%;min-height:58px;font-size:1.08rem}
+.kv-note{font-size:.9rem;color:var(--muted)}
+.kv-res>p{margin:0 0 14px}
+.kv-day{list-style:none;margin:0 0 16px;padding:0}.kv-day li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.2)}.kv-day b{color:var(--accent);white-space:nowrap}
+.kv-tips{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}.kv-tips li{position:relative;padding-left:28px}.kv-tips li::before{content:'✿';position:absolute;left:0;color:var(--accent)}
+.kv-app{margin:20px 0 0;padding:18px 20px;border-radius:20px;border:2px dashed #ffb520;background:var(--bg)}
+.kv-app h4{margin:0 0 4px;font-size:1.05rem}.kv-app p{margin:0 0 10px}
+.kv-app dl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:0;margin:0}.kv-app dt,.kv-app dd{margin:0;padding:6px 0;border-bottom:1px solid rgba(127,127,127,.2);min-width:0;overflow-wrap:anywhere}.kv-app dt{color:var(--muted);padding-right:12px}.kv-app dd{font-weight:700}
+.kv-row{display:flex;flex-wrap:wrap;gap:12px}
+.logo.li{flex-direction:row;align-items:center;gap:12px}.logo.li img{width:56px;height:56px;flex:none}.logo.li span{display:flex;flex-direction:column}
+.rate{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.rate>b{font-family:var(--fh);font-size:clamp(2.6rem,6vw,4rem);line-height:1;color:var(--accent)}.rate>div{flex:1 1 260px;min-width:0}.rate h2{margin:0 0 6px;font-size:1.5rem}.rate p{margin:0}
+.hero h1{text-wrap:balance}
+.sub{margin:-6px 0 24px;max-width:720px}
+@media (max-width:860px){.kvw{grid-template-columns:minmax(0,1fr);gap:24px}.kvt .kvf{display:none}.kv .kvf{display:block}.kvt .lead{margin-bottom:0}}
+@media (max-width:560px){#kviz .kv{padding:20px 18px}.kv-o{grid-template-columns:minmax(0,1fr);gap:10px}.kv-o button{min-height:58px}.kv-q{min-height:330px}.kv-row .btn{width:100%}.logo.li img{width:46px;height:46px}.logo.li{gap:9px}}
+html[data-hc="1"] .kv-bar{border:1px solid #ff0}html[data-hc="1"] .kv-bar i{background:#ff0!important}html[data-hc="1"] .kvf{display:none!important}html[data-hc="1"] .kv-o button,html[data-hc="1"] .kv-end input{border:2px solid #ff0!important}html[data-hc="1"] .kv-o [aria-pressed="true"]{outline:3px solid #ff0!important}
+@media (prefers-reduced-motion:reduce){.kv-s{animation:none}.kvf .p,.kv-bar i,.kv-o button{transition:none}}
